@@ -3,12 +3,14 @@
 
 Usage:
   python3 mulligan_tool.py channel <chat_id>
+  python3 mulligan_tool.py thread  <thread_id>
   python3 mulligan_tool.py save    --user <user_id> --name "<deck name>" (--link <dreamborn link> | --file <path> | --text "<list>")
   python3 mulligan_tool.py list    --user <user_id>
   python3 mulligan_tool.py delete  --user <user_id> --name "<deck name>"
   python3 mulligan_tool.py analyze --user <user_id> --deck "<saved deck name>" (--link ... | --file ... | --text ...) [--thread <id>] [--seed <n>]
 
 channel: says whether a chat is the mulligan channel (MULLIGAN_CHANNEL_ID) or one of its threads.
+thread:  records a thread the bot opened in the mulligan channel, so replies there count too.
 save:    stores a deck list under a name for that Discord user (same name replaces it).
 analyze: runs 10,000 simulated opening hands on the play and on the draw for the saved deck,
          works out the opponent deck's early game the same way, and deals 20 sample hands
@@ -380,6 +382,20 @@ def delete(args: dict) -> str:
     return f"DELETED: {d['name']}"
 
 
+def record_thread(thread_id: str) -> str:
+    if not ID_RE.match(thread_id or ""):
+        raise DeckError("A Discord thread ID is needed.")
+    try:
+        known = set(THREADS.read_text("utf-8").split())
+    except OSError:
+        known = set()
+    if thread_id not in known:
+        DECKS.mkdir(exist_ok=True)
+        with THREADS.open("a", encoding="utf-8") as f:
+            f.write(thread_id + "\n")
+    return f"RECORDED THREAD: {thread_id}"
+
+
 def channel(chat_id: str) -> str:
     want = os.environ.get("MULLIGAN_CHANNEL_ID", "").strip()
     try:
@@ -636,10 +652,8 @@ def analyze(args: dict) -> str:
     aid = time.strftime("%Y%m%d-%H%M%S") + f"-{seed % 10000:04d}"
     MULLIGANS.mkdir(exist_ok=True)
     out = MULLIGANS / f"{aid}.md"
-    if args.get("thread") and ID_RE.match(args["thread"]):
-        DECKS.mkdir(exist_ok=True)
-        with THREADS.open("a", encoding="utf-8") as f:
-            f.write(args["thread"] + "\n")
+    if args.get("thread"):
+        record_thread(args["thread"])
 
     lines = [f"MULLIGAN ANALYSIS {aid} (seed {seed})",
              f"YOUR DECK: {mine['name']} ({deck_line(mine['cards'], info_me)})",
@@ -696,10 +710,12 @@ def main(argv: list[str]) -> int:
     try:
         if cmd == "channel" and args.get("_"):
             print(channel(args["_"][0]))
+        elif cmd == "thread" and args.get("_"):
+            print(record_thread(args["_"][0]))
         elif cmd in actions:
             print(actions[cmd](args))
         else:
-            print("\n".join(__doc__.strip().splitlines()[2:8]))
+            print("\n".join(__doc__.strip().splitlines()[2:9]))
             return 2
         return 0
     except DeckError as e:

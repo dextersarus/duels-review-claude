@@ -110,7 +110,7 @@ A second channel where you save your decks and get mulligan advice against a spe
 
 Using it:
 - **Save a deck:** "save this as Princess Aggro" with a Dreamborn link or a pasted list (`4 Stitch - Rock Star`, one card per line). Saving under the same name replaces it. "my decks" lists them, "delete Princess Aggro" removes one. Each of you has your own decks.
-- **Get a mulligan guide:** post the opponent's deck (link or list). The bot asks which of your saved decks you're on (or say it in the same message, "I'm on Princess Aggro"), then opens a thread and posts: what to keep and bottom, the game plan for the first turns on the play and on the draw, good and bad cards in the matchup, and 20 sample hands it played out.
+- **Get a mulligan guide:** post the opponent's deck (link or list). The bot opens a thread on it and asks there which of your saved decks you're on; reply in the thread with the number or name (or say it in the first message, "I'm on Princess Aggro"). Then it posts in the thread: what to keep and bottom, the game plan for the first turns on the play and on the draw, good and bad cards in the matchup, and 20 sample hands it played out.
 - The odds come from code that deals 10,000 hands on the play and 10,000 on the draw (no usage). Claude plays out only the 20 sample hands, 10 on the play and 10 on the draw, so one guide costs about as much as a long review.
 - Card costs come from the replays you've already had reviewed, then the Lorcast card database. Cards it can't find are named in the reply and left out of the numbers.
 - Decks are saved in `work/decks/` and guides in `work/mulligans/`. Updates never touch them.

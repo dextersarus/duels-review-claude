@@ -126,3 +126,13 @@ def test_analyze_end_to_end(home, monkeypatch):
     assert out.count("Opening 7:") == 20 and "P10." in out and "D10." in out
     assert m.channel("444444444444444444") == "MULLIGAN THREAD"
     assert list((home / "mulligans").glob("*.data.txt"))
+
+
+def test_record_thread(home):
+    assert m.channel("555555555555555555") != "MULLIGAN THREAD"
+    assert m.main(["thread", "555555555555555555"]) == 0
+    m.record_thread("555555555555555555")
+    assert m.channel("555555555555555555") == "MULLIGAN THREAD"
+    assert m.THREADS.read_text().split().count("555555555555555555") == 1
+    with pytest.raises(m.DeckError):
+        m.record_thread("../x")

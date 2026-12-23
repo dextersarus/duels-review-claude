@@ -2,6 +2,9 @@
 
 Newest first. Each `## <version>` section is posted to Discord the first time the bot starts on that version. Write the bullets for the people using the bot: what changed for them, in plain words.
 
+## 1.10.1 (2026-12-23)
+- When you post an opponent's deck in the mulligan channel, the bot now opens a thread right away and asks which of your saved decks you're on there, so the channel stays clean. Reply in the thread with the number or name.
+
 ## 1.10.0 (2026-12-23)
 - New mulligan channel. Save your decks there ("save this as Princess Aggro" with a Dreamborn link or a deck list), then post an opponent's deck to get a mulligan guide for that matchup.
 - The guide covers what to keep and bottom, the first turns on the play and on the draw, the good and bad cards in the matchup, and 20 sample hands played out, backed by 10,000 simulated hands on the play and on the draw.
