@@ -2,6 +2,11 @@
 
 Newest first. Each `## <version>` section is posted to Discord the first time the bot starts on that version. Write the bullets for the people using the bot: what changed for them, in plain words.
 
+## 1.10.0 (2026-12-23)
+- New mulligan channel. Save your decks there ("save this as Princess Aggro" with a Dreamborn link or a deck list), then post an opponent's deck to get a mulligan guide for that matchup.
+- The guide covers what to keep and bottom, the first turns on the play and on the draw, the good and bad cards in the matchup, and 20 sample hands played out, backed by 10,000 simulated hands on the play and on the draw.
+- "my decks" lists your saved decks and "delete <name>" removes one.
+
 ## 1.9.1 (2026-11-27)
 - The Princess Aggro guide now names Mickey Mouse - Amber Champion and explains "big booties": characters with lots of willpower, like David and Thomas, that pair well with Dale.
 

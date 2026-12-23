@@ -102,6 +102,19 @@ After each update the bot posts what's new, from `CHANGELOG.md`, in a channel yo
 
 It posts once per new version, when the container starts on it. The first time, it posts only the newest version's notes. Without a channel ID it falls back to the usage-limit webhook, if you set one.
 
+## Mulligan channel (optional)
+A second channel where you save your decks and get mulligan advice against a specific opponent deck.
+1. Make the channel in Discord, right-click it → **Copy Channel ID**.
+2. In Unraid: Docker tab → click the container → **Edit** → paste it into **Mulligan channel ID** → **Apply**. On an older template, add a Variable with Key `MULLIGAN_CHANNEL_ID`.
+3. Attach (`docker exec -it duels-review-claude tmux attach -t claude`) and let the bot read every message there: `/discord:access group add CHANNEL_ID --no-mention`. Every message in that channel goes to the bot, so keep it for decks.
+
+Using it:
+- **Save a deck:** "save this as Princess Aggro" with a Dreamborn link or a pasted list (`4 Stitch - Rock Star`, one card per line). Saving under the same name replaces it. "my decks" lists them, "delete Princess Aggro" removes one. Each of you has your own decks.
+- **Get a mulligan guide:** post the opponent's deck (link or list). The bot asks which of your saved decks you're on (or say it in the same message, "I'm on Princess Aggro"), then opens a thread and posts: what to keep and bottom, the game plan for the first turns on the play and on the draw, good and bad cards in the matchup, and 20 sample hands it played out.
+- The odds come from code that deals 10,000 hands on the play and 10,000 on the draw (no usage). Claude plays out only the 20 sample hands, 10 on the play and 10 on the draw, so one guide costs about as much as a long review.
+- Card costs come from the replays you've already had reviewed, then the Lorcast card database. Cards it can't find are named in the reply and left out of the numbers.
+- Decks are saved in `work/decks/` and guides in `work/mulligans/`. Updates never touch them.
+
 ## Troubleshooting
 - **Bot shows offline / red X next to Discord in `/mcp`:** the plugin's connector failed to start. The container installs its dependencies on start, so run `docker restart duels-review-claude` first. If it's still red, select it in `/mcp` and press Enter to see the error. "Invalid token" means re-run `/discord:configure`; "disallowed intents" means turn on Message Content Intent.
 - **Stuck on a warning screen:** attach and accept the permissions prompt.
@@ -125,7 +138,7 @@ It posts once per new version, when the container starts on it. The first time, 
 Unattended, Claude Code would stop and wait at every permission prompt, so the container runs it with `--dangerously-skip-permissions`. That's reasonable here because:
 - it's in its own container with no access to the rest of your server (only its two appdata folders),
 - only the two paired Discord accounts can talk to it (`policy allowlist`),
-- `CLAUDE.md` limits it to running `replay_tool.py` and writing reviews, and `.claude/settings.json` adds deny rules for your Claude login, web requests and its own instruction files.
+- `CLAUDE.md` limits it to running its three tools and writing reviews and mulligan guides, and `.claude/settings.json` adds deny rules for your Claude login, web requests and its own instruction files.
 
 To get permission prompts back instead, edit the container in the Docker tab, open **Show more settings**, and clear **Claude flags**. The plugin then sends Allow/Deny buttons to your Discord DMs whenever it needs approval.
 
