@@ -61,3 +61,20 @@ def test_thread_created_with_clean_name(monkeypatch):
 
 def test_thread_refuses_bad_ids():
     assert d.thread("abc", MSG, "x", lambda *a, **k: None).startswith("Refused")
+
+
+def test_rename_only_own_threads(monkeypatch):
+    monkeypatch.setenv("DISCORD_BOT_TOKEN", "t")
+    calls = []
+    def http(owner):
+        def h(method, path, tok, body=None):
+            calls.append((method, path, body))
+            if path == "/users/@me":
+                return {"id": BOT}
+            if method == "GET":
+                return {"id": CH, "owner_id": owner}
+        return h
+    assert d.rename(CH, "Mulligans: A vs\nB", http=http(BOT)) == "Renamed."
+    assert calls[-1] == ("PATCH", f"/channels/{CH}", {"name": "Mulligans: A vs B"})
+    assert d.rename(CH, "x", http=http("999999999999999999")).startswith("Refused")
+    assert d.rename("../x", "x").startswith("Refused")

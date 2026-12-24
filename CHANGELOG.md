@@ -2,6 +2,9 @@
 
 Newest first. Each `## <version>` section is posted to Discord the first time the bot starts on that version. Write the bullets for the people using the bot: what changed for them, in plain words.
 
+## 1.10.3 (2026-12-24)
+- Mulligan threads are named "Mulligans: <your deck> vs <their deck>", using the opponent deck's name from Dreamborn.
+
 ## 1.10.2 (2026-12-24)
 - Sample hands in mulligan guides are now laid out per hand: the starting hand, what to send back and what you get back, then the game plan turn by turn.
 

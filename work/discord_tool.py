@@ -3,9 +3,11 @@
 
 Usage: python3 discord_tool.py delete <channel_id> <message_id>
        python3 discord_tool.py thread <channel_id> <message_id> <thread name>
+       python3 discord_tool.py rename <thread_id> <new thread name>
 
 delete: removes one of the bot's own messages (refuses anyone else's).
 thread: starts a public thread on a message and prints its ID as "THREAD_ID: <id>".
+rename: renames a thread the bot started (refuses anyone else's).
 
 Reads the bot token from DISCORD_BOT_TOKEN or ~/.claude/channels/discord/.env,
 so the token never passes through Claude. Refuses to delete messages the bot
@@ -79,13 +81,27 @@ def thread(channel_id: str, message_id: str, name: str, http=call) -> str:
     return f"THREAD_ID: {res['id']}"
 
 
+def rename(thread_id: str, name: str, http=call) -> str:
+    if not ID_RE.match(thread_id):
+        return "Refused: the thread ID must be a Discord numeric ID."
+    tok = token()
+    me = http("GET", "/users/@me", tok)
+    ch = http("GET", f"/channels/{thread_id}", tok)
+    if ch.get("owner_id") != me.get("id"):
+        return "Refused: that thread wasn't started by this bot."
+    http("PATCH", f"/channels/{thread_id}", tok, {"name": clean_name(name)})
+    return "Renamed."
+
+
 def main(argv: list[str]) -> int:
     if len(argv) == 3 and argv[0] == "delete":
         action = lambda: delete(argv[1], argv[2])
     elif len(argv) >= 4 and argv[0] == "thread":
         action = lambda: thread(argv[1], argv[2], " ".join(argv[3:]))
+    elif len(argv) >= 3 and argv[0] == "rename":
+        action = lambda: rename(argv[1], " ".join(argv[2:]))
     else:
-        print("\n".join(__doc__.strip().splitlines()[2:4]))
+        print("\n".join(__doc__.strip().splitlines()[2:5]))
         return 2
     try:
         print(action())

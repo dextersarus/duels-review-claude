@@ -136,3 +136,7 @@ def test_record_thread(home):
     assert m.THREADS.read_text().split().count("555555555555555555") == 1
     with pytest.raises(m.DeckError):
         m.record_thread("../x")
+
+
+def test_peek(home):
+    assert m.peek({"text": DECK}).startswith("DECK NAME: none (pasted list)\nCARDS: 60")

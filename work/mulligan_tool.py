@@ -4,6 +4,7 @@
 Usage:
   python3 mulligan_tool.py channel <chat_id>
   python3 mulligan_tool.py thread  <thread_id>
+  python3 mulligan_tool.py peek    (--link <dreamborn link> | --file <path> | --text "<list>")
   python3 mulligan_tool.py save    --user <user_id> --name "<deck name>" (--link <dreamborn link> | --file <path> | --text "<list>")
   python3 mulligan_tool.py list    --user <user_id>
   python3 mulligan_tool.py delete  --user <user_id> --name "<deck name>"
@@ -11,6 +12,7 @@ Usage:
 
 channel: says whether a chat is the mulligan channel (MULLIGAN_CHANNEL_ID) or one of its threads.
 thread:  records a thread the bot opened in the mulligan channel, so replies there count too.
+peek:    reads a posted deck and prints its name (the Dreamborn deck name, if it has one).
 save:    stores a deck list under a name for that Discord user (same name replaces it).
 analyze: runs 10,000 simulated opening hands on the play and on the draw for the saved deck,
          works out the opponent deck's early game the same way, and deals 20 sample hands
@@ -638,6 +640,11 @@ def opp_snapshot(cards: list[dict], info: dict[str, dict]) -> list[str]:
     return lines
 
 
+def peek(args: dict) -> str:
+    cards, title, source = read_list(args)
+    return f"DECK NAME: {title or 'none (pasted list)'}\nCARDS: {total(cards)}, from {source}"
+
+
 def analyze(args: dict) -> str:
     mine = find_deck(args["user"], args.get("deck", ""))
     opp_cards, opp_title, opp_source = read_list(args)
@@ -706,7 +713,7 @@ def parse_args(argv: list[str]) -> tuple[str, dict]:
 
 def main(argv: list[str]) -> int:
     cmd, args = parse_args(argv)
-    actions = {"save": save, "list": list_decks, "delete": delete, "analyze": analyze}
+    actions = {"peek": peek, "save": save, "list": list_decks, "delete": delete, "analyze": analyze}
     try:
         if cmd == "channel" and args.get("_"):
             print(channel(args["_"][0]))
@@ -715,7 +722,7 @@ def main(argv: list[str]) -> int:
         elif cmd in actions:
             print(actions[cmd](args))
         else:
-            print("\n".join(__doc__.strip().splitlines()[2:9]))
+            print("\n".join(__doc__.strip().splitlines()[2:10]))
             return 2
         return 0
     except DeckError as e:

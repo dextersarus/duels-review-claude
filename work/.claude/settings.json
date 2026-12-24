@@ -5,6 +5,7 @@
       "Bash(python3 mulligan_tool.py:*)",
       "Bash(python3 discord_tool.py delete:*)",
       "Bash(python3 discord_tool.py thread:*)",
+      "Bash(python3 discord_tool.py rename:*)",
       "Read(./**)",
       "Edit(./reviews/**)",
       "Edit(./lessons.md)",
