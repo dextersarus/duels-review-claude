@@ -2,6 +2,9 @@
 
 Newest first. Each `## <version>` section is posted to Discord the first time the bot starts on that version. Write the bullets for the people using the bot: what changed for them, in plain words.
 
+## 1.10.2 (2026-12-24)
+- Sample hands in mulligan guides are now laid out per hand: the starting hand, what to send back and what you get back, then the game plan turn by turn.
+
 ## 1.10.1 (2026-12-23)
 - When you post an opponent's deck in the mulligan channel, the bot now opens a thread right away and asks which of your saved decks you're on there, so the channel stays clean. Reply in the thread with the number or name.
 

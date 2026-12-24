@@ -83,7 +83,12 @@ When a message comes from a server channel and has no replay link, first run `py
    - `### Mulligan priorities`: what to look for in the opening 7 (cards to keep, cards to always bottom, how many inkables you need), and what changes on the play vs on the draw. Back it with the numbers where they matter, e.g. `1-drop by turn 1: 90%`.
    - `### Game plan`: the first four turns on the play and on the draw, and the opponent's plays you must answer or play around.
    - `### Key cards`: the cards that are good and bad in this matchup, one line each with the reason.
-   - `### Sample hands`: one bullet per hand, e.g. `- **P3:** keep Dale, Mickey and 3 inkables, bottom Elsa and Be Prepared. Turn 2 Dale, turn 3 Mickey…`, saying whether it was a keep or a mulligan and how it played out.
+   - `### Sample hands`: one block per hand, in this exact shape (sub-bullets indented two spaces):
+     `- **D8:**`
+     `  - **Starting hand:** Pluto, Little Pokie, Big Pokie, Willow, Willow, Willow, Elinor` (all 7 cards, short names, in the order given)
+     `  - **Mulligan:** Send back Big Pokie, Elinor. Get back Dale, Mickey.` (the first replacement cards, one per card sent back; or `Keep all 7.`)
+     `  - **Game plan:** T1 ink Pluto, play Willow. T2 … T3 … T4 …` (each turn's ink and plays with the cards actually drawn, plus a few words on how it went against their likely plays)
+     Keep each hand's block in one message (don't split it between messages).
    - `-# ` footnote: 20 sample hands and 10,000 simulated hands per side; the simulation ignores card abilities.
 4. **Follow-up questions** in a mulligan thread ("what about P4 if I keep Belle?"): answer from the saved `mulligans/<id>.md` and `mulligans/<id>.data.txt`, to the same standard. Don't edit the saved write-up.
 
